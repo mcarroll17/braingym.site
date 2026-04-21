@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAIN GYM — Daily Prompts for Human Thinkers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IM+Fell+English:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --aged: #e8e0cc;
+    --rust: #8b3a1a;
+    --faded: #9c8f7a;
+    --stamp-red: #c0392b;
+    --stamp-blue: #1a3a6b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Courier Prime', monospace;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    border-bottom: 3px double var(--ink);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(26,18,8,0.06) 28px,
+      rgba(26,18,8,0.06) 29px
+    );
+    transform: translateY(0);
+    transition: transform 0.1s linear;
+  }
+
+  .hero-bg-2 {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 120px,
+      rgba(26,18,8,0.03) 120px,
+      rgba(26,18,8,0.03) 121px
+    );
+  }
+
+  .stamp {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stamp-red);
+    border: 2px solid var(--stamp-red);
+    padding: 4px 14px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    margin-bottom: 2rem;
+    opacity: 0.85;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Special Elite', cursive;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    text-shadow: 3px 3px 0 rgba(26,18,8,0.12);
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--rust);
+  }
+
+  .hero-sub {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--faded);
+    margin-top: 1.5rem;
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+    line-height: 1.6;
+  }
+
+  .hero-rule {
+    width: 80px;
+    height: 2px;
+    background: var(--ink);
+    margin: 2rem auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-rule::before, .hero-rule::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.6rem;
+    color: var(--ink);
+  }
+  .hero-rule::before { right: calc(100% + 8px); }
+  .hero-rule::after { left: calc(100% + 8px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--faded);
+    z-index: 2;
+    animation: nudge 2s ease-in-out infinite;
+  }
+
+  @keyframes nudge {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* MANIFESTO STRIP */
+  .manifesto {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.2rem 2rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--rust);
+  }
+
+  .manifesto-track {
+    display: inline-flex;
+    gap: 4rem;
+    animation: ticker 30s linear infinite;
+  }
+
+  .manifesto-track span {
+    font-family: 'Special Elite', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .manifesto-track span.dot {
+    color: var(--rust);
+    opacity: 1;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* INTRO SECTION */
+  .intro {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--faded);
+    margin-bottom: 1.5rem;
+  }
+
+  .intro h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.35;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .intro p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--faded);
+  }
+
+  .intro p strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.2;
+  }
+
+  .divider-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--faded);
+  }
+
+  /* PROMPTS SECTION */
+  .prompts-section {
+    padding: 4rem 0 8rem;
+    position: relative;
+  }
+
+  .prompts-header {
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .prompts-header h2 {
+    font-family: 'Special Elite', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.05em;
+  }
+
+  /* PARALLAX PROMPT CARDS */
+  .prompt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto 1px;
+    border-top: 1px solid rgba(26,18,8,0.15);
+  }
+
+  .prompt-row:last-child {
+    border-bottom: 1px solid rgba(26,18,8,0.15);
+  }
+
+  .prompt-number-col {
+    padding: 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(26,18,8,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prompt-number-col .parallax-bg {
+    position: absolute;
+    inset: 0;
+    transform: translateY(0);
+    transition: transform 0.05s linear;
+  }
+
+  .prompt-number-col.bg-1 .parallax-bg { background: repeating-linear-gradient(135deg, transparent, transparent 10px, rgba(139,58,26,0.04) 10px, rgba(139,58,26,0.04) 11px); }
+  .prompt-number-col.bg-2 .parallax-bg { background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(26,18,8,0.04) 8px, rgba(26,18,8,0.04) 9px); }
+  .prompt-number-col.bg-3 .parallax-bg { background: radial-gradient(circle at 30% 50%, rgba(139,58,26,0.06) 0%, transparent 60%); }
+  .prompt-number-col.bg-4 .parallax-bg { background: repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(26,58,107,0.04) 15px, rgba(26,58,107,0.04) 16px); }
+  .prompt-number-col.bg-5 .parallax-bg { background: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(26,18,8,0.03) 20px, rgba(26,18,8,0.03) 21px); }
+  .prompt-number-col.bg-6 .parallax-bg { background: radial-gradient(ellipse at 70% 50%, rgba(26,58,107,0.06) 0%, transparent 60%); }
+
+  .prompt-num {
+    font-family: 'Special Elite', cursive;
+    font-size: 6rem;
+    line-height: 1;
+    color: rgba(26,18,8,0.08);
+    position: relative;
+    z-index: 1;
+    user-select: none;
+  }
+
+  .prompt-day {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--faded);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .prompt-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid currentColor;
+    position: relative;
+    z-index: 1;
+    margin-top: 1rem;
+  }
+
+  .tag-memory { color: var(--rust); }
+  .tag-opinion { color: var(--stamp-blue); }
+  .tag-observation { color: var(--ink); }
+  .tag-imagination { color: #5a3e00; }
+  .tag-language { color: #2d5a1b; }
+  .tag-feeling { color: #6b1a3a; }
+
+  .prompt-content-col {
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .prompt-q {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    line-height: 1.45;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+  }
+
+  .prompt-instruction {
+    font-size: 0.8rem;
+    color: var(--faded);
+    line-height: 1.7;
+    border-left: 2px solid rgba(26,18,8,0.15);
+    padding-left: 1rem;
+    font-style: italic;
+  }
+
+  /* Alternate sides */
+  .prompt-row.alt .prompt-number-col {
+    order: 2;
+    border-right: none;
+    border-left: 1px solid rgba(26,18,8,0.15);
+  }
+  .prompt-row.alt .prompt-content-col {
+    order: 1;
+  }
+
+  /* CLOSING CTA */
+  .closing {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-bg {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(245,240,232,0.03) 28px,
+      rgba(245,240,232,0.03) 29px
+    );
+    transform: translateY(0);
+  }
+
+  .closing h2 {
+    font-family: 'Special Elite', cursive;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 1.5rem;
+  }
+
+  .closing h2 em {
+    color: var(--rust);
+    font-style: normal;
+  }
+
+  .closing p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.6);
+    max-width: 480px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+  }
+
+  .closing-rule {
+    width: 40px;
+    height: 1px;
+    background: var(--rust);
+    margin: 0 auto 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(245,240,232,0.3);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* FADE IN ON SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .prompt-row, .prompt-row.alt {
+      grid-template-columns: 1fr;
+    }
+    .prompt-number-col {
+      border-right: none !important;
+      border-left: none !important;
+      border-bottom: 1px solid rgba(26,18,8,0.15);
+      padding: 2rem;
+      order: 1 !important;
+    }
+    .prompt-content-col {
+      order: 2 !important;
+      padding: 2rem;
+    }
+    .prompt-num { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg-2"></div>
+
+  <div class="stamp">Vol. I — Daily Issue</div>
+
+  <h1 class="hero-title">
+    BRAIN
+    <span>GYM</span>
+  </h1>
+
+  <div class="hero-rule"></div>
+
+  <p class="hero-sub">Six daily prompts to keep your thinking sharp, your opinions your own, and your brain out of the autocomplete zone.</p>
+
+  <div class="scroll-hint">↓ scroll to begin ↓</div>
+</section>
+
+<!-- TICKER -->
+<div class="manifesto">
+  <div class="manifesto-track" id="ticker">
+    <span>Think for yourself</span><span class="dot">✦</span>
+    <span>No AI required</span><span class="dot">✦</span>
+    <span>Your brain is the algorithm</span><span class="dot">✦</span>
+    <span>Form opinions. Hold them. Change them.</span><span class="dot">✦</span>
+    <span>Observation is a skill. Train it.</span><span class="dot">✦</span>
+    <span>Memory is a muscle</span><span class="dot">✦</span>
+    <span>Think for yourself</span><span class="dot">✦</span>
+    <span>No AI required</span><span class="dot">✦</span>
+    <span>Your brain is the algorithm</span><span class="dot">✦</span>
+    <span>Form opinions. Hold them. Change them.</span><span class="dot">✦</span>
+    <span>Observation is a skill. Train it.</span><span class="dot">✦</span>
+    <span>Memory is a muscle</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro reveal">
+  <p class="section-label">The problem</p>
+  <h2>AI is doing your thinking for you. Here's your daily resistance training.</h2>
+  <p>
+    Six prompts. No search. No paste. <strong>Just you and a blank page.</strong><br><br>
+    This is not productivity. This is not content creation.<br>
+    This is the analogue act of having a thought that's actually yours.
+  </p>
+</section>
+
+<div class="divider"><span class="divider-text">Today's prompts</span></div>
+
+<!-- PROMPTS -->
+<section class="prompts-section">
+
+  <!-- Prompt 1 -->
+  <div class="prompt-row reveal">
+    <div class="prompt-number-col bg-1">
+      <div class="parallax-bg" data-speed="0.3"></div>
+      <p class="prompt-day">Prompt One</p>
+      <div class="prompt-num">01</div>
+      <span class="prompt-tag tag-memory">Memory</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">Describe in detail the last meal you genuinely enjoyed. Where were you? Who made it? What did it smell like before you tasted it?</p>
+      <p class="prompt-instruction">Write for 5 minutes without stopping. No editing. The first draft is the point. Sensory memory is the sharpest kind — use it.</p>
+    </div>
+  </div>
+
+  <!-- Prompt 2 -->
+  <div class="prompt-row alt reveal">
+    <div class="prompt-number-col bg-2">
+      <div class="parallax-bg" data-speed="0.5"></div>
+      <p class="prompt-day">Prompt Two</p>
+      <div class="prompt-num">02</div>
+      <span class="prompt-tag tag-opinion">Opinion</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">Name something that everyone in your industry agrees on. Now argue the opposite case. Make it convincing.</p>
+      <p class="prompt-instruction">You don't have to believe it. The exercise is the point — holding a position you didn't start with is one of the hardest cognitive acts.</p>
+    </div>
+  </div>
+
+  <!-- Prompt 3 -->
+  <div class="prompt-row reveal">
+    <div class="prompt-number-col bg-3">
+      <div class="parallax-bg" data-speed="0.2"></div>
+      <p class="prompt-day">Prompt Three</p>
+      <div class="prompt-num">03</div>
+      <span class="prompt-tag tag-observation">Observation</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">Look out of the nearest window for 60 seconds. Write down ten specific things you see — not categories, specific things.</p>
+      <p class="prompt-instruction">Not "a tree." The tree with the bent middle branch and one dead limb pointing east. Specificity is the difference between seeing and noticing.</p>
+    </div>
+  </div>
+
+  <!-- Prompt 4 -->
+  <div class="prompt-row alt reveal">
+    <div class="prompt-number-col bg-4">
+      <div class="parallax-bg" data-speed="0.4"></div>
+      <p class="prompt-day">Prompt Four</p>
+      <div class="prompt-num">04</div>
+      <span class="prompt-tag tag-imagination">Imagination</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">A brand you admire is about to make the worst decision in their history. What is it? Why would they do it? What happens next?</p>
+      <p class="prompt-instruction">Fiction and strategy are closer than most people admit. Catastrophe planning is just imagination wearing a suit.</p>
+    </div>
+  </div>
+
+  <!-- Prompt 5 -->
+  <div class="prompt-row reveal">
+    <div class="prompt-number-col bg-5">
+      <div class="parallax-bg" data-speed="0.35"></div>
+      <p class="prompt-day">Prompt Five</p>
+      <div class="prompt-num">05</div>
+      <span class="prompt-tag tag-language">Language</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">Pick a word you use constantly in meetings. Define it in three sentences without using the word itself or any of its synonyms.</p>
+      <p class="prompt-instruction">If you can't define it cleanly, you're borrowing meaning from consensus. Own your vocabulary or lose it to jargon.</p>
+    </div>
+  </div>
+
+  <!-- Prompt 6 -->
+  <div class="prompt-row alt reveal">
+    <div class="prompt-number-col bg-6">
+      <div class="parallax-bg" data-speed="0.25"></div>
+      <p class="prompt-day">Prompt Six</p>
+      <div class="prompt-num">06</div>
+      <span class="prompt-tag tag-feeling">Feeling</span>
+    </div>
+    <div class="prompt-content-col">
+      <p class="prompt-q">What's the last thing that surprised you — not shocked, genuinely surprised — and what does that tell you about your assumptions?</p>
+      <p class="prompt-instruction">Surprise is the gap between your model of the world and what actually happened. Close that gap in writing. Update the model. That's intelligence.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-bg" id="closingBg"></div>
+  <h2>Use it or<br><em>lose it.</em></h2>
+  <div class="closing-rule"></div>
+  <p>Six prompts. Every day. No notifications, no streaks, no badges. Just the quiet satisfaction of having thought something through on your own.</p>
+  <p class="cta-text">Print it. Write on it. Come back tomorrow.</p>
+</section>
+
+<footer>
+  <span>Brain Gym — Vol. I</span>
+  <span>Analogue thinking for digital minds</span>
+  <span>Made without autocomplete</span>
+</footer>
+
+<script>
+  // PARALLAX
+  const heroBg = document.getElementById('heroBg');
+  const closingBg = document.getElementById('closingBg');
+  const parallaxBgs = document.querySelectorAll('.parallax-bg[data-speed]');
+
+  function onScroll() {
+    const sy = window.scrollY;
+
+    if (heroBg) {
+      heroBg.style.transform = `translateY(${sy * 0.4}px)`;
+    }
+
+    if (closingBg) {
+      const rect = closingBg.parentElement.getBoundingClientRect();
+      closingBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
+    }
+
+    parallaxBgs.forEach(bg => {
+      const speed = parseFloat(bg.dataset.speed) || 0.3;
+      const rect = bg.parentElement.getBoundingClientRect();
+      const offset = (window.innerHeight / 2 - rect.top) * speed;
+      bg.style.transform = `translateY(${offset}px)`;
+    });
+  }
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
